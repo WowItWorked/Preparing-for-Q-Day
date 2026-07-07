@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Preparing for Q-Day</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@300;400;500;600;700;800&family=Source+Serif+4:opsz,wght@8..60,400..700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#10314F; --navy-deep:#0B2438; --orange:#F58025; --blue:#0069AA; --blue-dark:#005A93;
+  --ink:#14171A; --slate:#4D555C; --slate-lt:#6B747C; --mist:#97A0A8;
+  --line:#D7DBDF; --line-lt:#E9EBED; --bg:#F4F5F6; --card:#FFFFFF;
+  --blue-tint:#EFF7FB; --blue-tint-bd:#C5E2F0; --blue-tint2:#D7EBF5;
+  --amber-tint:#FBF1DD; --amber-bd:#ECD3A0; --amber:#B5740A; --amber-deep:#8a5a08;
+  --rust:#C75E0B; --rust-tint:#FEF6EE; --rust-bd:#FDEAD7;
+  --serif:'Source Serif 4',Georgia,serif; --mono:'IBM Plex Mono',Menlo,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;overflow-x:clip;background:var(--bg);font-family:'Public Sans',system-ui,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+a{color:var(--blue)}a:hover{color:var(--blue-dark)}
+@keyframes qin{from{opacity:0;transform:translateY(-3px)}to{opacity:1;transform:translateY(0)}}
+
+/* ---------- Nav ---------- */
+.nav{position:sticky;top:0;z-index:50;background:var(--navy);color:#fff;padding:10px clamp(16px,4vw,40px);box-shadow:0 1px 3px rgba(16,49,79,.25)}
+.nav-inner{max-width:1160px;margin:0 auto;display:flex;align-items:center;flex-wrap:wrap;gap:10px 14px}
+.nav-brand{display:flex;align-items:baseline;gap:8px;min-width:0}
+.nav-title{font-size:13.5px;font-weight:700;color:#fff;white-space:nowrap}
+.nav-sep{font-size:13px;color:rgba(255,255,255,.4)}
+.nav-date{font-size:13px;font-weight:500;color:rgba(255,255,255,.75);white-space:nowrap}
+.nav-links{display:flex;flex-wrap:wrap;gap:6px}
+.nav-pill{font-family:var(--mono);font-size:11px;font-weight:600;color:rgba(255,255,255,.75);text-decoration:none;border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:3px 9px;transition:background .15s,color .15s}
+.nav-pill:hover{background:rgba(255,255,255,.12);color:#fff}
+.spacer{flex:1}
+
+/* ---------- Hero ---------- */
+.hero{background:var(--navy);color:#fff;padding:clamp(28px,5vw,52px) clamp(16px,4vw,40px) clamp(32px,5vw,56px)}
+.hero-inner{max-width:1160px;margin:0 auto;display:grid;gap:clamp(16px,2.5vw,24px)}
+.kicker{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--orange)}
+.hero h1{margin:0;font-family:var(--serif);font-size:clamp(30px,5.5vw,46px);line-height:1.13;font-weight:700;letter-spacing:-.01em}
+.hero-sub{font-family:var(--serif);font-style:italic;font-size:clamp(16px,2.4vw,20px);line-height:1.4;color:rgba(255,255,255,.85)}
+.hero-lede{margin:0;font-size:clamp(15px,2.2vw,17px);line-height:1.6;color:rgba(255,255,255,.82);text-wrap:pretty}
+
+/* ---------- Layout ---------- */
+main{max-width:1160px;margin:0 auto;padding:clamp(24px,4vw,44px) clamp(16px,4vw,40px) clamp(32px,5vw,56px);display:grid;gap:clamp(36px,6vw,56px)}
+section{display:grid;gap:18px;scroll-margin-top:96px}
+.sec-head{position:relative;display:flex;align-items:baseline;gap:12px;border-bottom:1px solid var(--line);padding-bottom:12px;flex-wrap:wrap}
+.sec-ghost{position:absolute;right:0;bottom:-4px;font-family:var(--mono);font-size:clamp(40px,6vw,60px);font-weight:700;color:rgba(16,49,79,.07);line-height:1;pointer-events:none}
+.sec-num{font-family:var(--mono);font-size:13px;font-weight:600;color:var(--orange)}
+.sec-head h2{margin:0;font-family:var(--serif);font-size:clamp(21px,3.2vw,25px);line-height:1.28;font-weight:600;letter-spacing:-.005em}
+.sec-head-note{font-size:12px;color:var(--slate-lt)}
+.lede{margin:0;font-size:14.5px;line-height:1.55;color:var(--slate);max-width:900px}
+.subhead{font-size:15px;font-weight:700;margin-top:6px}
+
+/* ---------- Cards & cells ---------- */
+.card{background:var(--card);border:1px solid var(--line);border-radius:6px;box-shadow:0 1px 2px rgba(16,49,79,.06)}
+.cell-grid-wrap{border:1px solid var(--line);border-radius:6px;overflow:hidden;background:#fff}
+.cell-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));margin:-1px 0 0 -1px}
+.cell{background:#fff;padding:18px 22px;display:grid;gap:6px;align-content:start;border-top:1px solid var(--line-lt);border-left:1px solid var(--line-lt)}
+.cell-label{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--blue)}
+.cell p,.body-sm{margin:0;font-size:13.5px;line-height:1.5;color:var(--slate)}
+.mono-strong{font-family:var(--mono);font-weight:600;color:var(--ink)}
+
+.phase-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:16px}
+.phase-card{border:1px solid var(--line);border-radius:6px;padding:18px;display:grid;gap:10px;align-content:start;background:#fff;box-shadow:0 1px 2px rgba(16,49,79,.06)}
+.phase-head{display:flex;align-items:center;gap:10px}
+.icon-chip{display:inline-flex;width:34px;height:34px;border-radius:6px;background:var(--blue-tint);border:1px solid var(--blue-tint-bd);align-items:center;justify-content:center;flex:none}
+.icon-chip svg{width:18px;height:18px;color:var(--navy)}
+.tag-navy{font-family:var(--mono);font-size:10px;font-weight:600;color:#fff;background:var(--navy);border-radius:4px;padding:2px 7px}
+.phase-when{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--slate-lt)}
+.phase-card h3{margin:0;font-family:var(--serif);font-size:19px;line-height:1.26;font-weight:600}
+.callout{background:var(--blue-tint);border:1px solid var(--blue-tint-bd);border-radius:6px;padding:12px 14px;display:grid;gap:5px;margin-top:4px}
+.callout-label{font-size:10.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--blue)}
+.callout-body{font-size:13px;line-height:1.5;color:var(--navy-deep)}
+
+/* ---------- Modes (confidentiality / authentication) ---------- */
+.modes-wrap{border:1px solid var(--line);border-radius:6px;overflow:hidden;background:var(--line-lt)}
+.modes-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:1px}
+.mode{padding:18px 22px;display:grid;gap:9px;align-content:start;background:#fff}
+.mode-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.mode-title{font-size:15px;font-weight:700}
+.pill-rust{font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--rust);background:var(--rust-bd);border-radius:999px;padding:3px 10px;white-space:nowrap}
+.pill-gray{font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--slate);background:var(--bg);border:1px solid var(--line-lt);border-radius:999px;padding:3px 10px;white-space:nowrap}
+.icon-chip-rust{display:inline-flex;width:30px;height:30px;border-radius:6px;background:var(--rust-tint);border:1px solid var(--rust-bd);align-items:center;justify-content:center;flex:none}
+.icon-chip-rust svg{width:16px;height:16px;color:var(--rust)}
+.icon-chip-gray{display:inline-flex;width:30px;height:30px;border-radius:6px;background:var(--bg);border:1px solid var(--line-lt);align-items:center;justify-content:center;flex:none}
+.icon-chip-gray svg{width:16px;height:16px;color:var(--navy)}
+.bar{display:flex;height:6px;border-radius:3px;overflow:hidden}
+.bar-caption{display:flex;justify-content:space-between;font-family:var(--mono);font-size:9.5px;letter-spacing:.05em;color:var(--slate-lt)}
+.modes-foot{border-top:1px solid var(--line-lt);background:#FAFAFA;padding:12px 22px;font-size:13px;line-height:1.5;color:var(--slate)}
+
+/* ---------- Stats ---------- */
+.stat-row{display:flex;align-items:baseline;gap:18px;flex-wrap:wrap;padding:6px 0 2px}
+.stat-num{font-family:var(--mono);font-weight:600;line-height:1;letter-spacing:-.01em;font-size:24px;white-space:nowrap}
+.stat-body{font-size:13.5px;line-height:1.5;color:var(--slate);max-width:560px}
+
+/* ---------- Why-it-matters cards ---------- */
+.wm-label-red{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#C0392B}
+.wm-label-amber{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--amber)}
+.wm-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px}
+.wm-card{background:#fff;border:1px solid var(--line);border-radius:6px;padding:20px 22px;display:grid;gap:8px;align-content:start;box-shadow:0 1px 2px rgba(16,49,79,.06)}
+.wm-title{font-size:16px;font-weight:700;line-height:1.35}
+
+/* ---------- Timeline ---------- */
+.tl-card{padding:20px 24px 18px;display:grid;gap:4px}
+.tl-caption{font-size:12.5px;line-height:1.5;color:var(--blue)}
+.tl-scroll{overflow-x:auto}
+.tl{min-width:880px;margin:6px 52px 0;position:relative;height:240px}
+.tl-band-blue{position:absolute;left:0;width:20.8%;top:6px;bottom:30px;background:var(--blue-tint);border-radius:4px}
+.tl-band-amber{position:absolute;left:50%;right:0;top:6px;bottom:30px;background:var(--amber-tint);border-radius:4px}
+.tl-grid{position:absolute;top:6px;bottom:30px;width:1px;background:var(--line-lt)}
+.tl-grid-amber{position:absolute;top:6px;bottom:30px;width:1px;background:var(--amber-bd)}
+.tl-dash{position:absolute;left:50%;top:6px;bottom:30px;width:0;border-left:2px dashed var(--mist)}
+.tl-proj{position:absolute;left:calc(50% + 14px);right:12px;bottom:36px;font-size:10px;font-weight:700;letter-spacing:.04em;line-height:1.4;color:var(--amber);text-transform:uppercase;text-align:right}
+.tl-track-done{position:absolute;left:0;width:20.8%;top:50%;height:4px;margin-top:-2px;background:var(--blue);border-radius:2px}
+.tl-track-rest{position:absolute;left:20.8%;right:0;top:50%;height:2px;margin-top:-1px;background:#BCC2C8}
+.tl-today{position:absolute;left:20.8%;top:50%;width:3px;height:22px;margin:-11px 0 0 -1.5px;background:var(--orange);border-radius:2px}
+.tl-today-lbl{position:absolute;left:20.8%;bottom:calc(50% + 16px);transform:translateX(-50%);font-size:10px;font-weight:700;letter-spacing:.08em;color:var(--orange)}
+.tl-dot{position:absolute;top:50%;width:13px;height:13px;margin:-6.5px 0 0 -6.5px;border-radius:50%;background:#fff;border:2.5px solid var(--navy);cursor:help}
+.tl-lbl{position:absolute;text-align:center}
+.tl-lbl-t{font-size:12.5px;font-weight:700;line-height:1.3;color:var(--ink)}
+.tl-lbl-s{font-size:11px;line-height:1.35;color:var(--slate-lt)}
+.tl-year{position:absolute;bottom:0;transform:translateX(-50%);font-family:var(--mono);font-size:11.5px;color:var(--slate-lt)}
+
+.note-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:12px}
+.note-blue{background:var(--blue-tint);border:1px solid var(--blue-tint-bd);border-radius:6px;padding:14px 16px;display:grid;gap:5px;align-content:start;box-shadow:0 1px 2px rgba(16,49,79,.06)}
+.note-blue .callout-label{font-size:11px}
+.note-blue .note-body{font-size:12.5px;line-height:1.45;color:var(--navy-deep)}
+
+/* ---------- Exposure window ---------- */
+.exp-card{padding:20px 22px;display:grid;gap:14px}
+.exp-title{font-size:15px;font-weight:700}
+.exp-strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));border:1px solid var(--line);border-radius:6px;overflow:hidden;font-size:12px;line-height:1.4}
+.exp-navy{background:var(--navy);color:#fff;padding:14px 16px;display:grid;gap:2px;align-content:center}
+.exp-dark{background:#23282C;color:#fff;padding:14px 16px;display:grid;gap:2px;align-content:center}
+.exp-year{font-family:var(--mono);font-weight:600;font-size:15px}
+.exp-sub{color:rgba(255,255,255,.7)}
+.exp-lag{background:repeating-linear-gradient(135deg,var(--amber-tint) 0px,var(--amber-tint) 9px,#fff 9px,#fff 18px);display:grid;place-items:center;padding:14px 16px}
+.exp-lag span{font-weight:700;color:var(--amber);letter-spacing:.04em;text-transform:uppercase;font-size:11px;text-align:center}
+.exp-foot{margin:0;font-size:13px;line-height:1.5;color:var(--slate-lt)}
+
+/* ---------- Strategy levels ---------- */
+.level-card{border:1px solid var(--line);border-radius:6px;padding:clamp(16px,3vw,22px) clamp(16px,3vw,24px);display:grid;gap:14px;background:#fff;box-shadow:0 1px 2px rgba(16,49,79,.06)}
+.level-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.level-tag{font-family:var(--mono);font-size:12px;font-weight:600;color:#fff;background:var(--navy);border-radius:4px;padding:4px 9px}
+.level-title{font-size:16.5px;font-weight:700;line-height:1.3}
+.level-head svg{width:18px;height:18px;color:var(--slate-lt)}
+.pillar-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px}
+.pillar{background:#FAFAFA;border:1px solid var(--line-lt);border-radius:6px;padding:13px 14px;display:grid;gap:5px;align-content:start}
+.pillar-label{font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--blue)}
+.pillar-body{font-size:12.5px;line-height:1.45;color:var(--slate)}
+.quote{background:#FAFAFA;border:1px solid var(--line-lt);border-radius:6px;padding:12px 16px;font-family:var(--serif);font-style:italic;font-size:15px;line-height:1.45;color:var(--navy)}
+.level-callout{background:var(--blue-tint);border:1px solid var(--blue-tint-bd);border-radius:6px;padding:14px 16px;display:grid;gap:5px}
+.level-callout p{margin:0;font-size:13px;line-height:1.5;color:var(--navy-deep)}
+
+/* ---------- Tiers ---------- */
+.tier-stack{display:grid;gap:10px}
+.tier-hint{font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mist);text-align:right}
+.tier{border-radius:6px;padding:14px 16px;display:grid;gap:6px}
+.tier-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.tier-tag{font-family:var(--mono);font-size:10px;font-weight:600;color:#fff;border-radius:4px;padding:2px 7px}
+.tier-scope{font-size:10.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase}
+.tier-name{font-size:14px;font-weight:700}
+.tier p{margin:0;font-size:13px;line-height:1.5}
+.t1{background:var(--blue-tint);border:1px solid var(--blue-tint-bd)}
+.t1 .tier-tag{background:var(--navy)} .t1 .tier-scope{color:var(--blue)} .t1 .tier-name{color:var(--ink)} .t1 p{color:var(--slate)}
+.t2{width:min(94%,100%);margin-left:auto;background:var(--blue-tint2);border:1px solid var(--blue-tint-bd)}
+.t2 .tier-tag{background:var(--navy)} .t2 .tier-scope{color:#004A79} .t2 .tier-name{color:var(--ink)} .t2 p{color:#353B41}
+.t3{width:min(88%,100%);margin-left:auto;background:var(--blue);border:1px solid var(--blue-dark);color:#fff}
+.t3 .tier-tag{background:rgba(255,255,255,.18)} .t3 .tier-scope{color:rgba(255,255,255,.75)} .t3 .tier-name{color:#fff} .t3 p{color:rgba(255,255,255,.88)}
+.t4{width:min(82%,100%);margin-left:auto;background:var(--navy);border:1px solid var(--navy-deep);color:#fff}
+.t4 .tier-tag{background:rgba(255,255,255,.18)} .t4 .tier-scope{color:rgba(255,255,255,.7)} .t4 .tier-name{color:#fff} .t4 p{color:rgba(255,255,255,.85)}
+.tp-notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
+.tp-note{border-radius:6px;padding:14px 16px;font-size:13px;line-height:1.5;box-shadow:0 1px 2px rgba(16,49,79,.06)}
+.tp-note-blue{background:var(--blue-tint);border:1px solid var(--blue-tint-bd);color:var(--navy-deep)}
+.tp-note-blue strong{color:var(--navy)}
+.tp-note-amber{background:var(--amber-tint);border:1px solid var(--amber-bd);color:#353B41}
+.tp-note-amber strong{color:var(--amber-deep)}
+
+/* ---------- Full-bleed band ---------- */
+.band{background:var(--navy);margin:0 calc(50% - 50vw);padding:clamp(24px,4.5vw,40px) clamp(16px,4vw,40px)}
+.band-inner{max-width:1160px;margin:0 auto;display:grid;gap:10px}
+.band-quote{font-family:var(--serif);font-size:clamp(17px,2.8vw,21px);line-height:1.45;color:#fff;max-width:900px}
+.band p{margin:0;font-size:13.5px;line-height:1.5;color:rgba(255,255,255,.72);max-width:900px}
+
+/* ---------- Questions accordion ---------- */
+.q-wrap{border:1px solid var(--line);border-radius:6px;overflow:hidden;background:#fff;box-shadow:0 1px 2px rgba(16,49,79,.06)}
+.q-btn{width:100%;display:flex;align-items:center;gap:10px;background:#fff;border:none;padding:15px 16px;cursor:pointer;font-family:inherit;text-align:left;flex-wrap:wrap}
+.q-btn:hover{background:var(--bg)}
+.q-btn + .q-btn, .q-panel + .q-btn{border-top:1px solid var(--line-lt)}
+.q-id{font-family:var(--mono);font-size:12px;font-weight:600;color:var(--slate-lt)}
+.q-cat{font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--blue);background:var(--blue-tint);border:1px solid var(--blue-tint-bd);border-radius:999px;padding:2px 8px;white-space:nowrap}
+.q-title{font-size:14px;font-weight:600;flex:1;min-width:180px;line-height:1.35;color:var(--ink)}
+.q-chev{display:inline-flex;transition:transform 180ms cubic-bezier(.2,0,0,1);color:var(--slate-lt)}
+.q-btn[aria-expanded="true"] .q-chev{transform:rotate(180deg)}
+.q-panel{display:none;padding:0 16px 16px 44px;font-size:13.5px;line-height:1.5;color:var(--slate)}
+.q-panel.open{display:block;animation:qin 160ms cubic-bezier(.2,0,0,1)}
+.q-tools{display:flex;justify-content:flex-end}
+.q-toggle-all{font-family:var(--mono);font-size:11px;font-weight:600;color:var(--blue);background:none;border:1px solid var(--blue-tint-bd);border-radius:999px;padding:4px 12px;cursor:pointer}
+.q-toggle-all:hover{background:var(--blue-tint)}
+
+/* ---------- Footer ---------- */
+.footer{border-top:1px solid var(--line);padding-top:16px;display:flex;gap:8px 20px;align-items:baseline;flex-wrap:wrap}
+.footer span{font-size:12px;color:var(--mist);white-space:nowrap}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <span class="nav-brand">
+      <span class="nav-title">Preparing for Q-Day</span>
+      <span class="nav-sep">|</span>
+      <span class="nav-date">July 2026</span>
+    </span>
+    <span class="spacer"></span>
+    <span class="nav-links">
+      <a href="#s1" class="nav-pill" title="The Issue">01 Issue</a>
+      <a href="#s2" class="nav-pill" title="Why It Matters">02 Why It Matters</a>
+      <a href="#s4" class="nav-pill" title="Migration Milestones">03 Migration Milestones</a>
+      <a href="#s3" class="nav-pill" title="The Strategy">04 Strategy</a>
+      <a href="#s5" class="nav-pill" title="Third-Party Engagement">05 Third Parties</a>
+      <a href="#s6" class="nav-pill" title="Questions for Executives">06 Questions</a>
+    </span>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="hero-inner">
+    <div><span class="kicker">Technology Risk</span></div>
+    <div style="display:grid;gap:12px">
+      <h1>Preparing for Q-Day</h1>
+      <div class="hero-sub">A Strategic Framework for Post-Quantum Transition</div>
+      <p class="hero-lede">Quantum computing will eventually break the encryption the financial system runs on. This briefing lays out the threat in plain terms, what it means for the bank, the deadlines already forming around us, and a three-level response: internal transition, sector coordination, and collective vendor leverage.</p>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<!-- ============ 01 THE ISSUE ============ -->
+<section id="s1">
+  <div class="sec-head">
+    <span class="sec-ghost">01</span>
+    <span class="sec-num">01</span>
+    <h2>The Issue</h2>
+  </div>
+  <p class="lede">Before the plan, the problem. Nearly everything banking does — moving money, verifying identity, keeping records private — rests on encryption that a sufficiently powerful quantum computer will eventually break. That day has a name, Q-day, and while nobody can put it on a calendar, the experts who track it agree it is close enough that preparation has to start now. In plain terms: what Q-day is, what it breaks, and when to expect it.</p>
+
+  <div class="cell-grid-wrap">
+    <div class="cell-grid">
+      <div class="cell">
+        <div class="cell-label">What Q-Day Is</div>
+        <p>The day a quantum computer becomes powerful enough to break the encryption that secures most digital banking — payments, logins, client records, contracts, and the connections between institutions.</p>
+      </div>
+      <div class="cell">
+        <div class="cell-label">What Breaks</div>
+        <p>Two guarantees fail: that what we encrypt stays private, and that a digital signature proves who signed it. Wire instructions, statements, software updates, and counterparty identity all lean on those two.</p>
+      </div>
+      <div class="cell">
+        <div class="cell-label">When to Expect It</div>
+        <p>Current best estimates from industry experts — Gartner, Google, and the national-security community — put the window at <strong class="mono-strong">2029–2035</strong>. The exact date is unknowable, so the plan below does not depend on one.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="subhead">Three Phases</div>
+  <p class="lede" style="max-width:860px">Q-day is best understood not as a date to watch for, but as three phases the bank will live through — one we are in already, one that arrives overnight, and one that stretches for years. Each calls for a different set of decisions.</p>
+
+  <div class="phase-grid">
+    <div class="phase-card">
+      <div class="phase-head">
+        <span class="icon-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></span>
+        <span class="tag-navy">PHASE 1</span>
+        <span class="phase-when">The period we're in now</span>
+      </div>
+      <h3>Before Q-Day</h3>
+      <p class="body-sm">The ability to break today's encryption will not arrive with an announcement — there is no visible moment to plan around. The only defensible assumption is that the risk is already live: encrypted traffic captured today can be stored and read later, once the capability exists.</p>
+      <div class="callout">
+        <span class="callout-label">What it means</span>
+        <span class="callout-body">Any data we transmit under today's encryption that must stay private for more than roughly ten years should be treated as compromised at the moment of capture. The urgent question isn't when the capability arrives — it's which of our data can't tolerate exposure on any horizon.</span>
+      </div>
+    </div>
+    <div class="phase-card">
+      <div class="phase-head">
+        <span class="icon-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="M7 21h10"/><path d="M12 3v18"/><path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/></svg></span>
+        <span class="tag-navy">PHASE 2</span>
+        <span class="phase-when">Overnight shift</span>
+      </div>
+      <h3>The Public Q-Day</h3>
+      <p class="body-sm">Public acknowledgment changes the threat very little — sophisticated adversaries will precede the announcement. What changes overnight is the environment: legal standards harden, regulators issue expectations, lawsuits take shape, and counterparties start demanding proof.</p>
+      <div class="callout">
+        <span class="callout-label">What it means</span>
+        <span class="callout-body">On that day the question is not "are we secure" but "can we show our work." An institution without a documented, evidenced transition program faces liability out of proportion to its actual readiness. Public Q-day is primarily a legal, reputational, and counterparty event.</span>
+      </div>
+    </div>
+    <div class="phase-card">
+      <div class="phase-head">
+        <span class="icon-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 22h14"/><path d="M5 2h14"/><path d="M17 22v-4.172a2 2 0 0 0-.586-1.414L12 12l-4.414 4.414A2 2 0 0 0 7 17.828V22"/><path d="M7 2v4.172a2 2 0 0 0 .586 1.414L12 12l4.414-4.414A2 2 0 0 0 17 6.172V2"/></svg></span>
+        <span class="tag-navy">PHASE 3</span>
+        <span class="phase-when">Plausibly years</span>
+      </div>
+      <h3>The Lag Period</h3>
+      <p class="body-sm">Between public acknowledgment and broad availability of the capability, everyone knows the threat is real but the ecosystem is unevenly protected. A bank finished internally by 2029 could spend up to six years exchanging data with parties whose protections it cannot fully verify.</p>
+      <div class="callout">
+        <span class="callout-label">What it means</span>
+        <span class="callout-body">Demands to simply stop exchanging data with unverified parties would be operationally unsurvivable — no bank can sever payment rails, core processors, or outside counsel in a day. The answer is a tiered third-party regime built in advance, not a binary gate improvised under pressure.</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="modes-wrap">
+    <div class="modes-grid">
+      <div class="mode">
+        <div class="mode-head">
+          <span class="icon-chip-rust"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span>
+          <span class="mode-title">Confidentiality</span>
+          <span class="spacer"></span>
+          <span class="pill-rust">Urgent — deployable now</span>
+        </div>
+        <p class="body-sm">Fails retroactively. Traffic harvested today is decrypted later — the exposure has already begun. The fix — quantum-safe key exchange — is deployable now, which makes it the first workstream.</p>
+        <div style="display:grid;gap:4px;margin-top:2px">
+          <div class="bar" style="background:var(--rust-bd)"><div style="width:100%;background:var(--rust)"></div></div>
+          <div class="bar-caption"><span>TODAY</span><span>EXPOSURE ALREADY RUNNING</span></div>
+        </div>
+      </div>
+      <div class="mode">
+        <div class="mode-head">
+          <span class="icon-chip-gray"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 10a2 2 0 0 0-2 2c0 1.02-.1 2.51-.26 4"/><path d="M14 13.12c0 2.38 0 6.38-1 8.88"/><path d="M17.29 21.02c.12-.6.43-2.3.5-3.02"/><path d="M2 12a10 10 0 0 1 18-6"/><path d="M2 16h.01"/><path d="M21.8 16c.2-2 .131-5.354 0-6"/><path d="M5 19.5C5.5 18 6 15 6 12a6 6 0 0 1 .34-2"/><path d="M8.65 22c.21-.66.45-1.32.57-2"/><path d="M9 6.8a6 6 0 0 1 9 5.2v2"/></svg></span>
+          <span class="mode-title">Authentication</span>
+          <span class="spacer"></span>
+          <span class="pill-gray">Sequenced — 2035 clock</span>
+        </div>
+        <p class="body-sm">Fails in real time. Forged signatures and impersonated counterparties only become possible once a working machine exists — nothing can be stolen in advance. Signature and certificate migration can follow the longer 2035 retirement timeline.</p>
+        <div style="display:grid;gap:4px;margin-top:2px">
+          <div class="bar" style="background:var(--line-lt)"><div style="width:45%"></div><div style="flex:1;background:var(--navy)"></div></div>
+          <div class="bar-caption"><span>TODAY</span><span>STARTS AT Q-DAY · ENDS 2035</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="modes-foot">Both modes apply wherever quantum-vulnerable cryptography sits — in motion and at rest. Stored data rides the confidentiality clock: encrypted data copied today is readable later if the keys protecting it are never migrated, which is why data-lifetime classification and the migration of long-lived keys anchor the internal program.</div>
+  </div>
+</section>
+
+<!-- ============ 02 WHY IT MATTERS ============ -->
+<section id="s2">
+  <div class="sec-head">
+    <span class="sec-ghost">02</span>
+    <span class="sec-num">02</span>
+    <h2>Why It Matters</h2>
+  </div>
+  <p class="lede">Four consequences follow — two already live today, two that arrive the day the threat is publicly acknowledged.</p>
+
+  <div class="stat-row">
+    <span class="stat-num" style="color:var(--navy)">10 yrs</span>
+    <span class="stat-body">Any data that must stay private for roughly ten years or more is effectively exposed already — the harvesting has begun even though the machine has not arrived.</span>
+  </div>
+
+  <div style="display:grid;gap:10px">
+    <div class="wm-label-red">Live today</div>
+    <div class="wm-grid">
+      <div class="wm-card">
+        <div class="wm-title">Data We Send Today Is Already at Risk</div>
+        <p class="body-sm">Adversaries store encrypted traffic now and read it once capable. Anything that must stay private for more than roughly ten years — client records, strategic positions, long-lived credentials — is effectively exposed at the moment of capture. A data-classification problem, not a forecasting problem.</p>
+      </div>
+      <div class="wm-card">
+        <div class="wm-title">Trust Is the Underlying Asset</div>
+        <p class="body-sm">Banks are, at their foundation, institutions of trust. The strategic objective is not merely technical migration — it is preserving client and counterparty confidence through a transition the whole sector must navigate on an uncertain clock.</p>
+      </div>
+    </div>
+  </div>
+
+  <div style="display:grid;gap:10px">
+    <div class="wm-label-amber">On public announcement of Q-day</div>
+    <div class="wm-grid">
+      <div class="wm-card">
+        <div class="wm-title">Announcement Day Is a Legal Event</div>
+        <p class="body-sm">Regulators, boards, plaintiffs, and counterparties will ask the same question on the same day: show us the program. Institutions that cannot produce documented, evidenced progress face liability disproportionate to their actual readiness.</p>
+      </div>
+      <div class="wm-card">
+        <div class="wm-title">Pressure to Sever Unverified Parties</div>
+        <p class="body-sm">Directors, counsel, or clients may demand we stop exchanging data with any party lacking post-quantum controls. Understandable — and operationally unsurvivable. The tiered regime exists so this decision never becomes all-or-nothing.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 03 MIGRATION MILESTONES ============ -->
+<section id="s4">
+  <div class="sec-head">
+    <span class="sec-ghost">03</span>
+    <span class="sec-num">03</span>
+    <h2>Migration Milestones</h2>
+    <span class="spacer"></span>
+  </div>
+  <p class="lede">The clock below is not ours — it is being set by standards bodies, regulators, and the industry's largest technology firms. Expert surveys now put the odds of a capable quantum computer within ten years at 28–49%, the highest recorded, and Google has committed to finish its own migration by 2029. These are the dates the market will measure us against.</p>
+
+  <div class="card tl-card">
+    <div class="tl-caption">Standards, policy, and industry projections — Google now believes a quantum computer could break today's encryption, and has set itself a 2029 migration deadline</div>
+    <div class="tl-scroll">
+      <div class="tl">
+        <div class="tl-band-blue"></div>
+        <div class="tl-grid" style="left:16.7%"></div>
+        <div class="tl-grid" style="left:33.3%"></div>
+        <div class="tl-band-amber"></div>
+        <div class="tl-grid-amber" style="left:66.7%"></div>
+        <div class="tl-grid-amber" style="left:83.3%"></div>
+        <div class="tl-dash"></div>
+        <div class="tl-proj">PROJECTED ARRIVAL OF A CAPABLE QUANTUM COMPUTER — EST. AVERAGES 2030+</div>
+        <div class="tl-track-done"></div>
+        <div class="tl-track-rest"></div>
+        <div class="tl-today"></div>
+        <div class="tl-today-lbl">TODAY</div>
+        <div class="tl-dot" style="left:4.9%" title="Aug 2024 · U.S. standards body (NIST) finalizes the first quantum-safe encryption standards"></div>
+        <div class="tl-dot" style="left:16.7%" title="Jan 2026 · G7 banking-sector roadmap — U.S. Treasury and Bank of England"></div>
+        <div class="tl-dot" style="left:41.7%" title="2029 · Google &amp; Cloudflare self-imposed migration targets"></div>
+        <div class="tl-dot" style="left:50%" title="2030 · Today's encryption phased out — U.S. guidance and EU critical infrastructure"></div>
+        <div class="tl-dot" style="left:66.7%" title="2032 · Critical systems migrated — G7 target"></div>
+        <div class="tl-dot" style="left:91.7%" title="2035 · Old encryption no longer allowed for U.S. federal use"></div>
+        <div class="tl-lbl" style="left:4.9%;bottom:calc(50% + 16px);transform:translateX(-50%);width:150px"><div class="tl-lbl-t">Quantum-safe standards finalized</div><div class="tl-lbl-s">U.S. standards body · Aug 2024</div></div>
+        <div class="tl-lbl" style="left:16.7%;top:calc(50% + 16px);transform:translateX(-50%);width:140px"><div class="tl-lbl-t">G7 banking-sector roadmap</div><div class="tl-lbl-s">U.S. Treasury + Bank of England · Jan 2026</div></div>
+        <div class="tl-lbl" style="left:50%;bottom:calc(50% + 16px);transform:translateX(-50%);width:170px"><div class="tl-lbl-t">Today's encryption phased out</div><div class="tl-lbl-s">U.S. guidance · EU critical infrastructure</div></div>
+        <div class="tl-lbl" style="left:91.7%;bottom:calc(50% + 16px);transform:translateX(-50%);width:150px"><div class="tl-lbl-t">Old encryption no longer allowed</div><div class="tl-lbl-s">U.S. federal target</div></div>
+        <div class="tl-lbl" style="left:41.7%;top:calc(50% + 16px);transform:translateX(-50%);width:160px"><div class="tl-lbl-t">Google &amp; Cloudflare migrations complete</div><div class="tl-lbl-s">Self-imposed 2029 targets</div></div>
+        <div class="tl-lbl" style="left:66.7%;top:calc(50% + 16px);transform:translateX(-50%);width:160px"><div class="tl-lbl-t">Critical systems migrated</div><div class="tl-lbl-s">G7 target</div></div>
+        <div class="tl-year" style="left:0%">2024</div>
+        <div class="tl-year" style="left:16.7%">2026</div>
+        <div class="tl-year" style="left:33.3%">2028</div>
+        <div class="tl-year" style="left:50%">2030</div>
+        <div class="tl-year" style="left:66.7%">2032</div>
+        <div class="tl-year" style="left:83.3%">2034</div>
+        <div class="tl-year" style="left:100%">2036</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="note-grid">
+    <div class="note-blue">
+      <div class="callout-label">Aug 2024 · Standards ready</div>
+      <div class="note-body">The quantum-safe replacements are finished and approved. Waiting is now a choice, not a constraint — and every year of delay is another year of harvestable traffic.</div>
+    </div>
+    <div class="note-blue">
+      <div class="callout-label">May 2025 · The wake-up call</div>
+      <div class="note-body">Google's research made breaking today's encryption look twenty times cheaper overnight. Timelines compress without warning — plans anchored to a single date age badly.</div>
+    </div>
+    <div class="note-blue">
+      <div class="callout-label">2029 · The industry bar</div>
+      <div class="note-body">When leaders like Google and Cloudflare finish their own migrations, clients and regulators will measure everyone against that bar. A 2029 target keeps the bank with the leaders, not the laggards.</div>
+    </div>
+    <div class="note-blue">
+      <div class="callout-label">2030–2035 · The retirement dates</div>
+      <div class="note-body">Regulators have already published when today's encryption stops being acceptable — phased out around 2030, barred for federal use by 2035. The endpoint is fixed even if Q-day never announces itself.</div>
+    </div>
+  </div>
+
+  <div class="card exp-card">
+    <div class="exp-title">The Exposure Window — Encryption Could Break Years Before It Is Retired</div>
+    <div class="stat-row" style="padding:0">
+      <span class="stat-num" style="color:var(--rust)">6 yrs</span>
+      <span class="stat-body">between the earliest projected break and the industry-wide retirement of today's encryption — the years the third-party regime exists to manage.</span>
+    </div>
+    <div class="exp-strip">
+      <div class="exp-navy"><span class="exp-year">2029</span><span class="exp-sub">Earliest projected date today's encryption could be broken</span></div>
+      <div class="exp-lag"><span>The lag — up to six years of uneven counterparty protection</span></div>
+      <div class="exp-dark"><span class="exp-year">2035</span><span class="exp-sub">Today's encryption fully retired</span></div>
+    </div>
+    <p class="exp-foot">Every counterparty, vendor, law firm, and processor the bank touches during this window is a potential exposure path — which is why the third-party regime, not just internal migration, is the center of gravity.</p>
+  </div>
+</section>
+
+<!-- ============ 04 THE STRATEGY ============ -->
+<section id="s3">
+  <div class="sec-head">
+    <span class="sec-ghost">04</span>
+    <span class="sec-num">04</span>
+    <h2>The Strategy — Three Levels</h2>
+  </div>
+  <p class="lede" style="max-width:860px">The strategy operates at three levels simultaneously. Each is independently valuable; together they are self-reinforcing.</p>
+
+  <div class="level-card">
+    <div class="level-head">
+      <span class="level-tag">LEVEL 1</span>
+      <span class="level-title">Internal Transition — Complete by 2029</span>
+      <span class="spacer"></span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/><path d="M10 6h4"/><path d="M10 10h4"/><path d="M10 14h4"/><path d="M10 18h4"/></svg>
+    </div>
+    <div class="pillar-grid">
+      <div class="pillar">
+        <div class="pillar-label">Visibility</div>
+        <div class="pillar-body">A continuously maintained cryptographic inventory — every algorithm, key, and certificate, tied to the business functions it protects. A standard format now exists, and U.S. and European regulators are converging on equivalent requirements.</div>
+      </div>
+      <div class="pillar">
+        <div class="pillar-label">Sequencing</div>
+        <div class="pillar-body">Key exchange first to kill the harvest threat; signatures second on the longer clock.</div>
+      </div>
+      <div class="pillar">
+        <div class="pillar-label">Data lifetime</div>
+        <div class="pillar-body">Every data class is rated by how long its exposure would matter — and protection follows that rating, not where the data happens to sit.</div>
+      </div>
+      <div class="pillar">
+        <div class="pillar-label">Evidence</div>
+        <div class="pillar-body">An evidence package — inventory, roadmap, milestones met, independent validation — because our institutional clients will ask us for exactly what we demand of vendors.</div>
+      </div>
+    </div>
+    <div class="level-callout">
+      <div class="callout-label">The Design Principle — Crypto-Agility</div>
+      <p>Build every system to swap algorithms without re-architecture. The first generation of post-quantum algorithms may itself need replacing, so the durable asset is not any one algorithm — it is how quickly we can change. Agility is what keeps the 2029 target resilient to moved timelines, broken assumptions, and evolving standards.</p>
+    </div>
+  </div>
+
+  <div class="level-card">
+    <div class="level-head">
+      <span class="level-tag">LEVEL 2</span>
+      <span class="level-title">Sector Coordination — Author the Template, Don't Inherit One</span>
+      <span class="spacer"></span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" x2="21" y1="22" y2="22"/><line x1="6" x2="6" y1="18" y2="11"/><line x1="10" x2="10" y1="18" y2="11"/><line x1="14" x2="14" y1="18" y2="11"/><line x1="18" x2="18" y1="18" y2="11"/><polygon points="12 2 20 7 4 7"/></svg>
+    </div>
+    <p class="body-sm" style="max-width:900px">The design problem is collective motion without perfect consensus — fifteen institutions will not agree on every detail. Three nested commitments, each adoptable independently, none surrendering autonomy:</p>
+    <div class="pillar-grid">
+      <div class="pillar">
+        <div class="pillar-label">1 · Shared threat framing</div>
+        <div class="pillar-body">Formal adoption of the three-phase model, the assumption that harvesting is already underway, and the confidentiality / authentication split — a common analytical foundation.</div>
+      </div>
+      <div class="pillar">
+        <div class="pillar-label">2 · Tiered vendor taxonomy</div>
+        <div class="pillar-body">Agree the classification method — how sensitive the data is, how long it matters, and how hard the vendor is to replace — with expectations that step up by tier. Each institution classifies its own vendors.</div>
+      </div>
+      <div class="pillar">
+        <div class="pillar-label">3 · The inventory as common currency</div>
+        <div class="pillar-body">Vendors deliver a standardized, machine-readable cryptographic inventory on an agreed timeline — not an unverifiable "quantum-ready" certificate. Format standardized; interpretation sovereign.</div>
+      </div>
+    </div>
+    <div class="level-callout">
+      <div class="callout-label">The Alignment Question — What We Agree in Advance</div>
+      <p>Exchanging proof on announcement day is already too late. The alignment to build now: what evidence banks share with one another in advance and on what cadence — inventory, milestones met, independent validation — and whether we test together before the day comes, running joint exercises with critical counterparties and third parties to prove quantum-safe connections hold. On the day itself, the sector should be re-confirming evidence it already holds, not requesting it.</p>
+    </div>
+  </div>
+
+  <div class="level-card">
+    <div class="level-head">
+      <span class="level-tag">LEVEL 3</span>
+      <span class="level-title">Collective Vendor Leverage — One Voice to Shared Vendors</span>
+      <span class="spacer"></span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="16" y="16" width="6" height="6" rx="1"/><rect x="2" y="16" width="6" height="6" rx="1"/><rect x="9" y="2" width="6" height="6" rx="1"/><path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3"/><path d="M12 12V8"/></svg>
+    </div>
+    <p class="body-sm" style="max-width:900px">No single institution — including the largest — holds sufficient leverage over core processors, market utilities, messaging networks, or cloud providers. Vendors can deprioritize any one bank's bespoke questionnaire; they cannot deprioritize a common requirement embedded simultaneously in the renewal cycles of their largest clients. And one standard evidence package is cheaper for a vendor to produce than fifteen different ones — the demand becomes a simplification.</p>
+    <div class="quote">One bank's questionnaire is a request. Identical requirements from the top institutions are a de facto sector mandate.</div>
+    <div class="level-callout">
+      <div class="callout-label">The Proof We Will Require of Vendors</div>
+      <p>Comfort is defined in advance, not negotiated in a crisis. From vendors we will require a current cryptographic inventory delivered on schedule, milestones met and evidenced, quantum-safe channels on every connection with the bank, and audit rights honored — with a pre-planned replacement path that activates when the proof does not arrive.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 05 THIRD-PARTY ENGAGEMENT ============ -->
+<section id="s5">
+  <div class="sec-head">
+    <span class="sec-ghost">05</span>
+    <span class="sec-num">05</span>
+    <h2>The Third-Party Engagement — Control Layers by Tier</h2>
+    <span class="spacer"></span>
+    <span class="sec-head-note">Tiering: how sensitive × how long it matters × how hard to replace</span>
+  </div>
+  <p class="lede">Our exposure travels with our data — every third party we exchange sensitive information with becomes part of the bank's quantum risk, whether or not their own systems are ready. Engagement is therefore risk-based: the more sensitive the data, the longer it matters, and the harder the vendor is to replace, the stronger the controls we apply.</p>
+
+  <div class="tier-stack">
+    <div class="tier-hint">Ascending intrusiveness ↓</div>
+    <div class="tier t1">
+      <div class="tier-head"><span class="tier-tag">T1</span><span class="tier-scope">All vendors</span><span class="tier-name">Contractual Baseline</span></div>
+      <p>Delivery of the cryptographic inventory on a milestone timeline, transparency obligations, audit rights, and termination triggers tied to missed milestones — negotiated now, while renewal leverage exists.</p>
+    </div>
+    <div class="tier t2">
+      <div class="tier-head"><span class="tier-tag">T2</span><span class="tier-scope">Higher tiers</span><span class="tier-name">Protect Data in Transit</span></div>
+      <p>Quantum-safe key exchange required on every channel with the bank. Deployable today — ends the store-now, read-later threat for data in motion even where the vendor's own systems lag.</p>
+    </div>
+    <div class="tier t3">
+      <div class="tier-head"><span class="tier-tag">T3</span><span class="tier-scope">Highest tier</span><span class="tier-name">Protect Data at the Source</span></div>
+      <p>Application-layer encryption applied before data leaves the bank — confidentiality no longer depends on the vendor's readiness at all.</p>
+    </div>
+    <div class="tier t4">
+      <div class="tier-head"><span class="tier-tag">T4</span><span class="tier-scope">Narrow cases</span><span class="tier-name">Bank-Controlled Environments</span></div>
+      <p>The vendor works on data the bank never fully releases. A scalpel, not a policy — hosted environments do not scale and import the vendor's operational risk.</p>
+    </div>
+  </div>
+
+  <div class="tp-notes">
+    <div class="tp-note tp-note-blue"><strong>The exit is part of the design.</strong> Vendors that miss milestones or refuse transparency face a pre-planned replacement path — credible only if alternatives are identified before the deadline. Vendor-market mapping is a 2026 activity, not a 2029 one.</div>
+    <div class="tp-note tp-note-amber"><strong>Candid caveat.</strong> Most companies could not produce a complete cryptographic inventory this year. That argues for milestones — an inventory of at-risk cryptography in bank-facing systems by 2027, the full inventory by 2029 — not against the requirement.</div>
+    <div class="tp-note tp-note-blue"><strong>Fourth parties are in scope.</strong> A vendor's cryptographic inventory exposes the components and sub-processors inside its own stack, and contract language flows the obligations down. One sector-wide standard cascades — vendors impose on their suppliers what their largest clients impose on them.</div>
+  </div>
+</section>
+
+<!-- ============ FULL-BLEED BAND ============ -->
+<div class="band">
+  <div class="band-inner">
+    <div class="kicker">It cuts both ways</div>
+    <div class="band-quote">Every requirement we impose on vendors will be mirrored back onto us. The institution that arrives already able to produce what it proposes to require sets the standard.</div>
+    <p>The bank is a third party to its own institutional clients — the same proof will be demanded of the bank, likely earlier than the sector demands it of vendors. Building the evidence package first is what earns the credibility to lead the task force, and the same investment becomes a commercial differentiator with every client relationship that starts asking the question. After public Q-day, all of them will.</p>
+  </div>
+</div>
+
+<!-- ============ 06 QUESTIONS ============ -->
+<section id="s6" style="gap:14px">
+  <div class="sec-head">
+    <span class="sec-ghost">06</span>
+    <span class="sec-num">06</span>
+    <h2>Questions for Executives</h2>
+  </div>
+  <p class="lede" style="max-width:860px">Preparedness shows up in the answers, not the plan. Challenges for every program and line of business — readiness, third parties, customers, resourcing, and the assumptions, timelines, and dependencies underneath them.</p>
+
+  <div class="q-tools"><button class="q-toggle-all" id="qToggleAll" type="button">Collapse all</button></div>
+
+  <div class="q-wrap" id="qWrap">
+
+    <button class="q-btn" type="button" aria-expanded="true" aria-controls="p-q1">
+      <span class="q-id">Q1</span><span class="q-cat">Ourselves</span>
+      <span class="q-title">Do we know where our cryptography lives — and could we prove it today?</span>
+      <span class="q-chev"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>
+    </button>
+    <div class="q-panel open" id="p-q1">Ask for the current cryptographic inventory, the data ranked by how long exposure would matter, and the migration sequence — key exchange first, signatures second, the ability to swap algorithms built in throughout. Then test the 2029 assumption: can our key-storage hardware, certificate authorities, and legacy platforms support the new algorithms on that schedule? Dependency mapping should confirm it within two quarters.</div>
+
+    <button class="q-btn" type="button" aria-expanded="true" aria-controls="p-q2">
+      <span class="q-id">Q2</span><span class="q-cat">Third parties</span>
+      <span class="q-title">Which critical vendors could we not walk away from — and what are we doing about that now?</span>
+      <span class="q-chev"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>
+    </button>
+    <div class="q-panel open" id="p-q2">Ask for the vendor tiering — by sensitivity, lifetime, and how hard the vendor is to replace — quantum-readiness language in every renewing critical contract, quantum-safe channels with higher tiers, and a mapped replacement path for any vendor that misses milestones or refuses transparency. Alternatives are only leverage if they are identified before the deadline — that mapping is a 2026 activity, not a 2029 one.</div>
+
+    <button class="q-btn" type="button" aria-expanded="true" aria-controls="p-q3">
+      <span class="q-id">Q3</span><span class="q-cat">Customers</span>
+      <span class="q-title">If our largest clients demanded proof tomorrow, what would we hand them?</span>
+      <span class="q-chev"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>
+    </button>
+    <div class="q-panel open" id="p-q3">Every requirement we impose on vendors will be mirrored back onto us — likely earlier. Challenge the team to produce the evidence package as it stands today: inventory, roadmap, milestones met, independent validation. After public Q-day, every institutional relationship will ask — readiness is both defense and commercial positioning.</div>
+
+    <button class="q-btn" type="button" aria-expanded="true" aria-controls="p-q4">
+      <span class="q-id">Q4</span><span class="q-cat">Resourcing</span>
+      <span class="q-title">Is our investment proportional to the risk clock — not the headlines?</span>
+      <span class="q-chev"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>
+    </button>
+    <div class="q-panel open" id="p-q4">Confidentiality exposure is already live — adversaries can store our traffic today and read it later; authentication can follow the 2035 clock. Test that funding follows that sequence, that the program is staffed to reach internal readiness by 2029 — ahead of consensus estimates — and that workstreams where the risk is existential, like digital-asset custody, get a deliberate decision rather than a default. On announcement day, the cost of being unable to show our work will dwarf the cost of the program.</div>
+
+    <button class="q-btn" type="button" aria-expanded="true" aria-controls="p-q5">
+      <span class="q-id">Q5</span><span class="q-cat">Assumptions</span>
+      <span class="q-title">Which assumptions is our plan standing on — and what breaks if one is wrong?</span>
+      <span class="q-chev"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>
+    </button>
+    <div class="q-panel open" id="p-q5">The plan assumes adversaries are already storing our traffic, that a capable machine arrives in the 2029–2035 window, and that the sector moves together rather than defecting to compete for vendor priority. Ask each program to name the assumptions its plan depends on, the early signal that one is failing, and the fallback if it does — an assumption without a tripwire is a hope.</div>
+
+    <button class="q-btn" type="button" aria-expanded="true" aria-controls="p-q6">
+      <span class="q-id">Q6</span><span class="q-cat">Timeline</span>
+      <span class="q-title">What could move the clock up — and could we keep pace if it did?</span>
+      <span class="q-chev"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>
+    </button>
+    <div class="q-panel open" id="p-q6">AI-assisted code-breaking, a credible disclosure, a regulator or major client mandate, or the digital-asset custody workstream could compress the timeline overnight. Test which milestones could accelerate if 2029 had to become 2027, where the binding constraints are — people, vendor readiness, change capacity — and what we would consciously defer to make room.</div>
+
+    <button class="q-btn" type="button" aria-expanded="true" aria-controls="p-q7">
+      <span class="q-id">Q7</span><span class="q-cat">Dependencies</span>
+      <span class="q-title">What sits on our critical path that we do not control?</span>
+      <span class="q-chev"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>
+    </button>
+    <div class="q-panel open" id="p-q7">Key-storage hardware, certificate authorities, legacy platforms, core processors, market utilities, and the industry task force all gate progress we have promised. Ask for the dependency map, the date each dependency must hit for 2029 to hold, and the workaround where there is none — a milestone owned by someone else is a risk, not a plan.</div>
+
+    <button class="q-btn" type="button" aria-expanded="true" aria-controls="p-q8">
+      <span class="q-id">Q8</span><span class="q-cat">Business lines</span>
+      <span class="q-title">Does every line of business know its own exposure?</span>
+      <span class="q-chev"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>
+    </button>
+    <div class="q-panel open" id="p-q8">Each line of business inherits this risk through the data it holds, the systems it runs, and the vendors it depends on. Ask whether each has classified its data by how long exposure would matter, named the vendors it could not quickly replace, and identified where client demands for proof will land first — enterprise readiness is the sum of those answers, not a central program's alone.</div>
+
+  </div>
+</section>
+
+<div class="footer">
+  <span class="spacer"></span>
+  <span>Technology Risk · July 2026</span>
+</div>
+
+</main>
+
+<script>
+(function () {
+  var buttons = Array.prototype.slice.call(document.querySelectorAll('.q-btn'));
+  var toggleAll = document.getElementById('qToggleAll');
+
+  function setOpen(btn, open) {
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    var panel = document.getElementById(btn.getAttribute('aria-controls'));
+    if (panel) panel.classList.toggle('open', open);
+  }
+
+  buttons.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      setOpen(btn, btn.getAttribute('aria-expanded') !== 'true');
+      updateToggleAll();
+    });
+  });
+
+  function allOpen() {
+    return buttons.every(function (b) { return b.getAttribute('aria-expanded') === 'true'; });
+  }
+  function updateToggleAll() {
+    toggleAll.textContent = allOpen() ? 'Collapse all' : 'Expand all';
+  }
+
+  toggleAll.addEventListener('click', function () {
+    var open = !allOpen();
+    buttons.forEach(function (b) { setOpen(b, open); });
+    updateToggleAll();
+  });
+})();
+</script>
+
+</body>
+</html>
