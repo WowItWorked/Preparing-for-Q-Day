@@ -35,6 +35,12 @@ a{color:var(--blue)}a:hover{color:var(--blue-dark)}
 .nav-pill:hover{background:rgba(255,255,255,.12);color:#fff}
 .spacer{flex:1}
 
+/* ---------- Disclaimer ---------- */
+.disclaimer{background:var(--amber-tint);border-bottom:1px solid var(--amber-bd);padding:10px clamp(16px,4vw,40px)}
+.disclaimer-inner{max-width:1160px;margin:0 auto;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.disclaimer-label{font-size:10.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--amber-deep);white-space:nowrap}
+.disclaimer-text{margin:0;font-size:12.5px;line-height:1.5;color:#353B41}
+
 /* ---------- Hero ---------- */
 .hero{background:var(--navy);color:#fff;padding:clamp(28px,5vw,52px) clamp(16px,4vw,40px) clamp(32px,5vw,56px)}
 .hero-inner{max-width:1160px;margin:0 auto;display:grid;gap:clamp(16px,2.5vw,24px)}
@@ -226,6 +232,13 @@ section{display:grid;gap:18px;scroll-margin-top:96px}
     </span>
   </div>
 </nav>
+
+<div class="disclaimer" role="note">
+  <div class="disclaimer-inner">
+    <span class="disclaimer-label">Prototype — for demonstration purposes only</span>
+    <p class="disclaimer-text">This dashboard and the information within were developed as a prototype to demonstrate concept and format. Its contents have not been fully vetted or independently verified and should not be relied upon for decision-making purposes.</p>
+  </div>
+</div>
 
 <header class="hero">
   <div class="hero-inner">
